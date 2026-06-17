@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -105,7 +104,7 @@ export default function SettingsPage() {
         </Card>
 
         <footer className="text-center py-4">
-          <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-headline">هايدرو فلو v1.0.0</p>
+          <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-headline">لوكا v1.0.0</p>
           <p className="text-[8px] text-muted-foreground/60 mt-1">صنع بكل دقة وعناية</p>
         </footer>
       </div>

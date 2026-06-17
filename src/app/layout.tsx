@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'HydroFlow - الترطيب الذكي',
+  title: 'لوكا - الترطيب الذكي',
   description: 'تتبع وحسّن استهلاكك اليومي للمياه بمساعدة الذكاء الاصطناعي.',
 };
 

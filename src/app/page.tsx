@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -43,7 +42,7 @@ export default function Home() {
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
             <Waves className="h-6 w-6 text-white" />
           </div>
-          <h1 className="font-headline font-bold text-2xl tracking-tight">هايدرو فلو</h1>
+          <h1 className="font-headline font-bold text-2xl tracking-tight">لوكا</h1>
         </div>
         <div className="flex gap-2">
           <div className="w-10 h-10 glass-morphism rounded-xl flex items-center justify-center border-white/5 cursor-pointer">
