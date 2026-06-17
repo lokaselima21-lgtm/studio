@@ -34,17 +34,17 @@ export function AIAdvisor() {
   };
 
   return (
-    <Card className="glass-morphism border-primary/20 overflow-hidden">
+    <Card className="glass-morphism border-primary/20 overflow-hidden text-right">
       <CardContent className="p-5 flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 flex-row-reverse">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Sparkles className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="font-headline font-semibold text-sm">AI Hydration Advisor</h3>
-              <p className="text-xs text-muted-foreground flex items-center gap-1">
-                <ThermometerSun className="h-3 w-3" /> Based on 28°C weather
+              <h3 className="font-headline font-semibold text-sm text-right">مستشار الترطيب الذكي</h3>
+              <p className="text-xs text-muted-foreground flex items-center justify-end gap-1">
+                 بناءً على طقس 28°م <ThermometerSun className="h-3 w-3" />
               </p>
             </div>
           </div>
@@ -55,15 +55,15 @@ export function AIAdvisor() {
             disabled={loading}
             onClick={getAdvice}
           >
-            {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Optimize Goal'}
+            {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : 'تحسين الهدف'}
           </Button>
         </div>
 
         {advice && (
-          <div className="bg-primary/5 rounded-xl p-4 border border-primary/10 animate-in fade-in slide-in-from-top-2">
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-headline font-bold text-primary">{advice.recommendedIntakeL}L</span>
-              <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Recommended Target</span>
+          <div className="bg-primary/5 rounded-xl p-4 border border-primary/10 animate-in fade-in slide-in-from-top-2 text-right">
+            <div className="flex items-baseline justify-end gap-2 mb-2 flex-row-reverse">
+              <span className="text-2xl font-headline font-bold text-primary">{advice.recommendedIntakeL}لتر</span>
+              <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">المستهدف الموصى به</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed italic">
               "{advice.explanation}"

@@ -1,6 +1,7 @@
+
 'use server';
 /**
- * @fileOverview A Genkit flow for generating personalized natural language summaries of user hydration progress.
+ * @fileOverview A Genkit flow for generating personalized natural language summaries of user hydration progress in Arabic.
  *
  * - summarizeHydrationProgress - A function that handles the generation of hydration progress summaries.
  * - HydrationProgressSummarizerInput - The input type for the summarizeHydrationProgress function.
@@ -21,7 +22,7 @@ const HydrationProgressSummarizerInputSchema = z.object({
 export type HydrationProgressSummarizerInput = z.infer<typeof HydrationProgressSummarizerInputSchema>;
 
 const HydrationProgressSummarizerOutputSchema = z.object({
-  summary: z.string().describe('A personalized natural language summary of the hydration progress.'),
+  summary: z.string().describe('A personalized natural language summary of the hydration progress in Arabic.'),
   achievementHighlights: z.array(z.string()).describe('Key achievements and positive aspects of the hydration progress.'),
   areasForImprovement: z.array(z.string()).describe('Specific areas where hydration can be improved.'),
   encouragement: z.string().describe('Gentle encouragement and motivation for future hydration goals.'),
@@ -38,28 +39,29 @@ const prompt = ai.definePrompt({
   name: 'hydrationProgressSummarizerPrompt',
   input: { schema: HydrationProgressSummarizerInputSchema },
   output: { schema: HydrationProgressSummarizerOutputSchema },
-  prompt: `You are an AI assistant designed to provide personalized and encouraging hydration progress summaries.
-Based on the user's hydration data, generate a summary that includes key achievements, areas for improvement, and gentle encouragement.
+  prompt: `أنت مساعد ذكاء اصطناعي مصمم لتقديم ملخصات شخصية ومشجعة لتقدم الترطيب باللغة العربية.
+بناءً على بيانات ترطيب المستخدم، قم بإنشاء ملخص يتضمن الإنجازات الرئيسية، ومجالات التحسين، والتشجيع اللطيف.
 
-User Profile:
+ملف المستخدم:
 {{#if userName}}
-Name: {{{userName}}}
+الاسم: {{{userName}}}
 {{/if}}
 
-Hydration Data for the past {{{period}}}:
-- Total days in period: {{{totalDays}}}
-- Days goal achieved: {{{goalAchievedDays}}}
-- Average daily intake: {{{averageIntakeMl}}} ml
-- Daily goal: {{{dailyGoalsMl}}} ml
+بيانات الترطيب للفترة {{{period}}}:
+- إجمالي الأيام في الفترة: {{{totalDays}}}
+- الأيام التي تم فيها تحقيق الهدف: {{{goalAchievedDays}}}
+- متوسط الاستهلاك اليومي: {{{averageIntakeMl}}} مل
+- الهدف اليومي: {{{dailyGoalsMl}}} مل
 
-Instructions:
-1. Start with a friendly greeting, optionally using the user's name.
-2. Provide a natural language summary that covers the key achievements and areas for improvement, converting milliliters to liters where appropriate for readability.
-3. List specific achievement highlights.
-4. List specific areas for improvement.
-5. End with gentle encouragement and motivation.
+التعليمات:
+1. ابدأ بترحيب ودي، يفضل استخدام اسم المستخدم.
+2. قدم ملخصاً بلغة طبيعية يغطي الإنجازات الرئيسية ومجالات التحسين، مع تحويل الملليلتر إلى لتر حيثما كان ذلك مناسباً لسهولة القراءة.
+3. اذكر أبرز الإنجازات بشكل محدد.
+4. اذكر مجالات التحسين بشكل محدد.
+5. انتهِ بتشجيع لطيف وتحفيز للأهداف المستقبلية.
+6. يجب أن يكون الرد كاملاً باللغة العربية.
 
-Generate the personalized hydration summary in the specified JSON format now.`,
+قم بإنشاء ملخص الترطيب الشخصي بتنسيق JSON المحدد الآن.`,
 });
 
 const hydrationProgressSummarizerFlow = ai.defineFlow(
@@ -71,7 +73,7 @@ const hydrationProgressSummarizerFlow = ai.defineFlow(
   async (input) => {
     const { output } = await prompt(input);
     if (!output) {
-      throw new Error('Failed to generate hydration progress summary.');
+      throw new Error('فشل في إنشاء ملخص تقدم الترطيب.');
     }
     return output;
   }

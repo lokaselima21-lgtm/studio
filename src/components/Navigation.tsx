@@ -10,10 +10,10 @@ export function Navigation() {
   const pathname = usePathname();
 
   const navItems = [
-    { href: '/', label: 'Home', icon: Droplets },
-    { href: '/analytics', label: 'Stats', icon: BarChart3 },
-    { href: '/profile', label: 'Profile', icon: User },
-    { href: '/settings', label: 'Settings', icon: Settings },
+    { href: '/', label: 'الرئيسية', icon: Droplets },
+    { href: '/analytics', label: 'الإحصائيات', icon: BarChart3 },
+    { href: '/profile', label: 'الملف الشخصي', icon: User },
+    { href: '/settings', label: 'الإعدادات', icon: Settings },
   ];
 
   return (

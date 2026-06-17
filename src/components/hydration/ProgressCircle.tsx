@@ -54,18 +54,18 @@ export function ProgressCircle({ progress, totalMl, goalMl }: ProgressCircleProp
 
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="text-sm font-headline font-semibold text-muted-foreground uppercase tracking-widest">
-          Today
+          اليوم
         </span>
         <div className="flex items-baseline gap-1 mt-1">
           <span className="text-6xl font-headline font-bold text-foreground">
             {totalMl >= 1000 ? (totalMl / 1000).toFixed(1) : totalMl}
           </span>
           <span className="text-xl font-headline font-medium text-primary">
-            {totalMl >= 1000 ? 'L' : 'ml'}
+            {totalMl >= 1000 ? 'لتر' : 'مل'}
           </span>
         </div>
         <div className="mt-2 text-sm text-muted-foreground font-medium flex items-center gap-2">
-          <span>Target: {goalMl}ml</span>
+          <span>المستهدف: {goalMl}مل</span>
           <span className="h-1 w-1 bg-muted-foreground/30 rounded-full" />
           <span className="text-accent font-bold">{Math.round(progress * 100)}%</span>
         </div>

@@ -19,58 +19,58 @@ export default function ProfilePage() {
   const handleSave = () => {
     saveProfile(profile);
     toast({
-      title: "Profile Updated",
-      description: "Your physical metrics and hydration goal have been saved.",
+      title: "تم تحديث الملف الشخصي",
+      description: "تم حفظ بياناتك وهدف الترطيب الخاص بك بنجاح.",
     });
   };
 
   return (
     <div className="flex flex-col min-h-screen pb-24 px-6 pt-10 gap-6 max-w-lg mx-auto w-full">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-headline font-bold">Bio Profile</h1>
-        <p className="text-muted-foreground">Personalize your hydration metrics</p>
+      <header className="flex flex-col gap-1 text-right">
+        <h1 className="text-3xl font-headline font-bold">الملف الحيوي</h1>
+        <p className="text-muted-foreground">خصص مقاييس الترطيب الخاصة بك</p>
       </header>
 
-      <div className="space-y-6">
+      <div className="space-y-6 text-right">
         <Card className="glass-morphism border-white/5">
           <CardHeader>
             <CardTitle className="text-sm font-medium uppercase tracking-widest text-primary flex items-center gap-2">
-              <User className="h-4 w-4" /> Personal Details
+              <User className="h-4 w-4" /> التفاصيل الشخصية
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Display Name</Label>
+              <Label htmlFor="name">اسم العرض</Label>
               <Input 
                 id="name" 
                 value={profile.name} 
                 onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                className="bg-background/50"
+                className="bg-background/50 text-right"
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="age">Age</Label>
+                <Label htmlFor="age">العمر</Label>
                 <Input 
                   id="age" 
                   type="number" 
                   value={profile.age} 
                   onChange={(e) => setProfile({ ...profile, age: parseInt(e.target.value) })}
-                  className="bg-background/50"
+                  className="bg-background/50 text-right"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="gender">Gender</Label>
+                <Label htmlFor="gender">الجنس</Label>
                 <Select 
                   value={profile.gender} 
                   onValueChange={(val: 'male' | 'female') => setProfile({ ...profile, gender: val })}
                 >
-                  <SelectTrigger className="bg-background/50">
+                  <SelectTrigger className="bg-background/50 text-right">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
+                    <SelectItem value="male">ذكر</SelectItem>
+                    <SelectItem value="female">أنثى</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -81,46 +81,46 @@ export default function ProfilePage() {
         <Card className="glass-morphism border-white/5">
           <CardHeader>
             <CardTitle className="text-sm font-medium uppercase tracking-widest text-accent flex items-center gap-2">
-              <Weight className="h-4 w-4" /> Physical Metrics
+              <Weight className="h-4 w-4" /> المقاييس البدنية
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="weight" className="flex items-center gap-1">Weight (kg)</Label>
+                <Label htmlFor="weight" className="flex items-center gap-1">الوزن (كجم)</Label>
                 <Input 
                   id="weight" 
                   type="number" 
                   value={profile.weight} 
                   onChange={(e) => setProfile({ ...profile, weight: parseInt(e.target.value) })}
-                  className="bg-background/50"
+                  className="bg-background/50 text-right"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="height" className="flex items-center gap-1">Height (cm)</Label>
+                <Label htmlFor="height" className="flex items-center gap-1">الطول (سم)</Label>
                 <Input 
                   id="height" 
                   type="number" 
                   value={profile.height} 
                   onChange={(e) => setProfile({ ...profile, height: parseInt(e.target.value) })}
-                  className="bg-background/50"
+                  className="bg-background/50 text-right"
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="activity" className="flex items-center gap-1"><Activity className="h-3 w-3" /> Activity Level</Label>
+              <Label htmlFor="activity" className="flex items-center gap-1"><Activity className="h-3 w-3" /> مستوى النشاط</Label>
               <Select 
                 value={profile.activityLevel} 
                 onValueChange={(val: any) => setProfile({ ...profile, activityLevel: val })}
               >
-                <SelectTrigger className="bg-background/50">
+                <SelectTrigger className="bg-background/50 text-right">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="sedentary">Sedentary</SelectItem>
-                  <SelectItem value="moderately active">Moderately Active</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="very active">Very Active</SelectItem>
+                  <SelectItem value="sedentary">خامل</SelectItem>
+                  <SelectItem value="moderately active">نشيط متوسط</SelectItem>
+                  <SelectItem value="active">نشيط</SelectItem>
+                  <SelectItem value="very active">نشيط جداً</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -130,19 +130,19 @@ export default function ProfilePage() {
         <Card className="glass-morphism border-primary/20">
           <CardHeader>
             <CardTitle className="text-sm font-medium uppercase tracking-widest text-primary flex items-center gap-2">
-              <Target className="h-4 w-4" /> Daily Goal
+              <Target className="h-4 w-4" /> الهدف اليومي
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              <Label htmlFor="goal">Target Intake (ml)</Label>
+              <Label htmlFor="goal">المستهدف (مل)</Label>
               <Input 
                 id="goal" 
                 type="number" 
                 step="50"
                 value={profile.dailyGoalMl} 
                 onChange={(e) => setProfile({ ...profile, dailyGoalMl: parseInt(e.target.value) })}
-                className="bg-background/50 text-xl font-headline font-bold text-primary"
+                className="bg-background/50 text-xl font-headline font-bold text-primary text-right"
               />
             </div>
           </CardContent>
@@ -152,7 +152,7 @@ export default function ProfilePage() {
           className="w-full h-14 rounded-2xl font-headline font-bold text-lg shadow-[0_0_20px_hsl(var(--primary)/0.3)] transition-transform active:scale-95" 
           onClick={handleSave}
         >
-          Save Changes
+          حفظ التغييرات
         </Button>
       </div>
 

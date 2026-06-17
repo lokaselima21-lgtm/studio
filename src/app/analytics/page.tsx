@@ -20,6 +20,7 @@ export default function AnalyticsPage() {
   // Simple aggregation for last 7 days
   const last7DaysData = React.useMemo(() => {
     const data = [];
+    const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     for (let i = 6; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
@@ -31,7 +32,7 @@ export default function AnalyticsPage() {
         .reduce((s, l) => s + l.amount, 0);
       
       data.push({
-        name: date.toLocaleDateString('en-US', { weekday: 'short' }),
+        name: days[date.getDay()],
         value: total,
       });
     }
@@ -66,16 +67,16 @@ export default function AnalyticsPage() {
 
   return (
     <div className="flex flex-col min-h-screen pb-24 px-6 pt-10 gap-6 max-w-lg mx-auto w-full">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-headline font-bold">Insights</h1>
-        <p className="text-muted-foreground">Track your long-term progress</p>
+      <header className="flex flex-col gap-1 text-right">
+        <h1 className="text-3xl font-headline font-bold">الرؤى والتحليلات</h1>
+        <p className="text-muted-foreground">تتبع تقدمك على المدى الطويل</p>
       </header>
 
       {/* Main Chart */}
       <Card className="glass-morphism border-white/5">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-            <TrendingUp className="h-4 w-4" /> Weekly Performance
+            <TrendingUp className="h-4 w-4" /> الأداء الأسبوعي
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-4 h-64">
@@ -85,7 +86,7 @@ export default function AnalyticsPage() {
                 dataKey="name" 
                 axisLine={false} 
                 tickLine={false} 
-                fontSize={12} 
+                fontSize={10} 
                 stroke="hsl(var(--muted-foreground))"
               />
               <YAxis hide />
@@ -95,7 +96,7 @@ export default function AnalyticsPage() {
                   if (active && payload && payload.length) {
                     return (
                       <div className="glass-morphism p-2 rounded-lg border-primary/20">
-                        <p className="text-xs font-headline font-semibold">{payload[0].value} ml</p>
+                        <p className="text-xs font-headline font-semibold">{payload[0].value} مل</p>
                       </div>
                     );
                   }
@@ -117,16 +118,16 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-2 gap-4">
         <Card className="glass-morphism border-white/5">
           <CardContent className="p-4 flex flex-col items-center gap-2">
-            <span className="text-xs font-medium text-muted-foreground uppercase">Daily Avg</span>
-            <span className="text-xl font-headline font-bold text-primary">{Math.round(avgIntake)}ml</span>
+            <span className="text-xs font-medium text-muted-foreground uppercase">متوسط يومي</span>
+            <span className="text-xl font-headline font-bold text-primary">{Math.round(avgIntake)} مل</span>
           </CardContent>
         </Card>
         <Card className="glass-morphism border-white/5">
           <CardContent className="p-4 flex flex-col items-center gap-2">
-            <span className="text-xs font-medium text-muted-foreground uppercase">Goal Met</span>
+            <span className="text-xs font-medium text-muted-foreground uppercase">تحقيق الهدف</span>
             <div className="flex items-center gap-1">
               <span className="text-xl font-headline font-bold text-accent">{goalDays}</span>
-              <span className="text-xs text-muted-foreground">/ 7 days</span>
+              <span className="text-xs text-muted-foreground">/ 7 أيام</span>
             </div>
           </CardContent>
         </Card>
@@ -136,21 +137,21 @@ export default function AnalyticsPage() {
       <Card className="glass-morphism border-accent/20">
         <CardHeader className="pb-2">
           <CardTitle className="text-md font-headline font-semibold flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-accent" /> AI Progress Report
+            <Calendar className="h-5 w-5 text-accent" /> تقرير التقدم بالذكاء الاصطناعي
           </CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
             <div className="flex flex-col items-center justify-center py-8 gap-3">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-sm text-muted-foreground">Analyzing your habits...</p>
+              <p className="text-sm text-muted-foreground">جاري تحليل عاداتك...</p>
             </div>
           ) : summary ? (
-            <div className="flex flex-col gap-4 animate-in fade-in zoom-in-95">
+            <div className="flex flex-col gap-4 animate-in fade-in zoom-in-95 text-right">
               <p className="text-sm text-muted-foreground leading-relaxed">{summary.summary}</p>
               
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase text-accent">Highlights</h4>
+                <h4 className="text-xs font-bold uppercase text-accent">أهم الإنجازات</h4>
                 {summary.achievementHighlights.map((h, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 shrink-0" />
@@ -166,7 +167,7 @@ export default function AnalyticsPage() {
               </div>
             </div>
           ) : (
-             <p className="text-sm text-muted-foreground text-center py-4">No analysis available yet.</p>
+             <p className="text-sm text-muted-foreground text-center py-4">لا يوجد تحليل متاح بعد.</p>
           )}
         </CardContent>
       </Card>

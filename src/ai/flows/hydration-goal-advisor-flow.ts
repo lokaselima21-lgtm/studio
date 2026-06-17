@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent that calculates daily water intake goals based on user profile and weather.
@@ -35,7 +36,25 @@ const hydrationGoalAdvisorPrompt = ai.definePrompt({
   name: 'hydrationGoalAdvisorPrompt',
   input: {schema: HydrationGoalAdvisorInputSchema},
   output: {schema: HydrationGoalAdvisorOutputSchema},
-  prompt: `You are an expert hydration advisor for a health and fitness mobile app. Your task is to calculate a personalized daily water intake goal for a user based on their profile and current weather conditions.\n\nConsider the following factors:\n- Age: {{{age}}} years old\n- Gender: {{{gender}}}\n- Weight: {{{weightKg}}} kg\n- Activity Level: {{{activityLevel}}}\n- Current Weather: Temperature {{{weatherTemperatureC}}}°C, Humidity {{{weatherHumidityPercent}}}%\n\nUse established hydration guidelines and adjust the recommendation based on the provided factors. For example:\n- Generally, adult men need more water than women.\n- Higher activity levels require increased water intake.\n- Hotter and more humid weather conditions necessitate more fluid consumption due to increased sweat loss.\n- Older individuals might have different hydration needs or considerations.\n\nProvide the recommended daily water intake in both milliliters and liters, and a clear, concise explanation of how you arrived at this recommendation, highlighting the impact of each factor.\n\nExample Output Format:\n{\n  "recommendedIntakeMl": 3000,\n  "recommendedIntakeL": 3.0,\n  "explanation": "Based on your ... and the current ... weather, your recommended daily water intake is higher to compensate for ..."\n}\n`
+  prompt: `أنت خبير ترطيب في تطبيق صحي. مهمتك هي حساب الهدف الشخصي لشرب الماء يومياً للمستخدم بناءً على ملفه الشخصي وظروف الطقس الحالية.
+
+يرجى مراعاة العوامل التالية:
+- العمر: {{{age}}} سنة
+- الجنس: {{{gender}}}
+- الوزن: {{{weightKg}}} كجم
+- مستوى النشاط: {{{activityLevel}}}
+- الطقس الحالي: درجة الحرارة {{{weatherTemperatureC}}}°م، الرطوبة {{{weatherHumidityPercent}}}%
+
+يجب أن يكون الرد باللغة العربية الفصحى وبطريقة مشجعة.
+اشرح كيف توصلت إلى هذه التوصية، مع الإشارة إلى تأثير كل عامل (مثل تأثير الحرارة العالية أو النشاط البدني).
+
+تنسيق المخرجات:
+{
+  "recommendedIntakeMl": 3000,
+  "recommendedIntakeL": 3.0,
+  "explanation": "بناءً على وزنك ومستوى نشاطك والطقس الحالي، نوصي بزيادة استهلاكك للماء لتعويض المفقود..."
+}
+`
 });
 
 const hydrationGoalAdvisorFlow = ai.defineFlow(
